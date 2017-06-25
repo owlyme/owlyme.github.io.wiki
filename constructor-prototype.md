@@ -48,7 +48,7 @@ js中，一切变量皆为对象！
 ### js的原生对象
 对象都有对应的原型对象(Prototype Object)，通过prototype方式来指向 "原型对象";
 ````javascript
-// Boolean/布尔(对象)
+        // Boolean/布尔(对象)
 	Boolean.prototype 
 	//  Boolean {[[PrimitiveValue]]: false, constructor: function, toString: function, valueOf: function}
 
