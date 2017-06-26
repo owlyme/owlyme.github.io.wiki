@@ -1,3 +1,4 @@
+请在chrome浏览器的控制台中，运行查看一下代码，谢谢合作。
 # 对象(Object)
 js中，一切变量皆为对象！
 # 构造函数(constructor)
@@ -67,7 +68,6 @@ js中，一切变量皆为对象！
 	Function.prototype 
 	//  function () { [native code] }
 
-	//Object/对象
 	Object.prototype 
 	//  Object {__defineGetter__: function, __defineSetter__: function, hasOwnProperty: function, __lookupGetter__: function, __lookupSetter__: function…}
 ````
@@ -121,15 +121,16 @@ js中，一切变量皆为对象！
         String.constructor.prototype.constructor.prototype   === Object.constructor.prototype       // true!!!
         Boolean.constructor.prototype.constructor.prototype   === Object.constructor.prototype      // true!!!
 ````
-JS中各个类型的对象最终的原型都是同一个,;
+举个例子,给原生的`Object`对象添加一个属性`xy`;
 ````javascript
-       Object.prot
+       Obejct.prototype.xy = "xy";
+       console.log( Boolean.xy ); // "xy"
+       console.log( Number.xy );  // "xy"
+       console.log( String.xy );  // "xy"
+       console.log( Array.xy );   // "xy"
+       console.log( Object.xy );  // "xy"       
 ````
-### 那么如何给对象添加属性？？？
-Object = {
-  prototype : {"忽略内部属性"},
-  constructor : {"忽略内部属性"}
-}
-Object.prototype = {
-  constructor : obj
-}
+这个做法是用来举例的，实际运用中**反对**这样运用,因为这样做会污染**原型对象**；根据js中的定义:
+1. Javascript 只有一种结构：对象。
+2. JavaScript 对象有一个指向一个原型对象的链。当试图访问一个对象的属性时，它不仅仅在该对象上搜寻，还会搜寻该对象的原型，以及该对象的原型的原型，依此层层向上搜索，直到找到一个名字匹配的属性或到达原型链的末尾。
+JS中的所有对象最终都是共享同一个**原型对象**`prototype-object`。
