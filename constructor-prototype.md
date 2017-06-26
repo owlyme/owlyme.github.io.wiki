@@ -89,17 +89,16 @@ js中，一切变量皆为对象！
 ### 原型链
 "Javascript 只有一种结构：对象。每个对象都有一个私有属性(称为是[[Prototype]]), 它持有一个连接到另一个称为其 `prototype` 对象的链接。"`( [摘自MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Inheritance_and_the_prototype_chain) );
 
-上面提到对象都有 `constructor` 属性 `(typeof obj.constuctor == “function”);` function都有prototype属性;;
+上面提到对象有 `constructor` 属性 `(typeof obj.constuctor == “function”);` function有原型对象`prototype`,属性名 是 prototype;
 ![prototype-chain.png](./image/prototype-chain.png)
 ````javascript
 	var obj = {};
 	typeof obj.constructor;                                         // "function"
-	!!obj.constructor;                                              // true;
-
         typeof obj.constructor.prototype;                               // "object"
+
 	!!obj.constructor.prototype;                                    // true;
 	!!obj.constructor.prototype.constructor;                        // true;
-        !!obj.constructor.prototype.constructor.prototype;              // true；
+        !!obj.constructor.prototype.constructor.prototype;              // true;
         !!obj.constructor.prototype.constructor.prototype.constructor;  // true;
 	//当试图访问一个对象的属性时，搜寻该对象的原型，以及该对象的原型的原型......
 ````
@@ -110,5 +109,5 @@ Object = {
   constructor : {"忽略内部属性"}
 }
 Object.prototype = {
-  constructor : {}
+  constructor : obj
 }
