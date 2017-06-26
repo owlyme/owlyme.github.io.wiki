@@ -49,7 +49,6 @@ js中，一切变量皆为对象！
 
 “Javascript 只有一种结构：对象。每个对象都有一个私有属性(称为是[[Prototype]])。”( [摘自MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Inheritance_and_the_prototype_chain) );
 
-
 ### js的原生对象
 对象都有对应的原型对象(Prototype Object)，通过prototype方式来指向 "原型对象";
 ````javascript
@@ -115,8 +114,17 @@ js中，一切变量皆为对象！
         Number.constructor.prototype.constructor  === Object.constructor      // true!!!
         String.constructor.prototype.constructor  === Object.constructor      // true!!!
         Boolean.constructor.prototype.constructor  === Object.constructor     // true!!!
+
+        Function.constructor.prototype  === Object.constructor.prototype                            // true!!!
+        Array.constructor.prototype.constructor.prototype   === Object.constructor.prototype        // true!!!
+        Number.constructor.prototype.constructor.prototype   === Object.constructor.prototype       // true!!!
+        String.constructor.prototype.constructor.prototype   === Object.constructor.prototype       // true!!!
+        Boolean.constructor.prototype.constructor.prototype   === Object.constructor.prototype      // true!!!
 ````
-JS中各个类型的对象最终的原型都是同一个；
+JS中各个类型的对象最终的原型都是同一个,;
+````javascript
+       Object.prot
+````
 ### 那么如何给对象添加属性？？？
 Object = {
   prototype : {"忽略内部属性"},
