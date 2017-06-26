@@ -2,7 +2,7 @@
 js中，一切变量皆为对象！
 # 构造函数(constructor)
 
-在js中任何类型对象都有construtor属性，这是js语言设计者设定的;该属性返回一个 指向创建了 该对象原型的 函数引用。需要注意的是，该属性的值是那个函数本身，而不是一个包含函数名称的字符串。
+在js中任何类型对象都有construtor属性，这是js语言设计者设定的;该属性返回一个 指向创建了 该对象原型的 函数引用。需要注意的是，**该属性的值是那个函数本身**，而不是一个包含函数名称的字符串。
 ### js的原生对象
 ````javascript
 	// Boolean/布尔(对象)
@@ -20,9 +20,9 @@ js中，一切变量皆为对象！
 ````
    这里我们会发现Function与Object的constructor属性结果是一样的，那么他们的构造函数是否是同一个了？？？？
 ````javascript   
-        Function.constructor  === Object.constructor    // true!!!
+        Function.constructor  === Object.constructor    // true!!!(意外不）
 ````
-   现在，我们得到一个结果，在JS中，`Function` 与 `Object` 是由同一个 原型 创建的。
+   现在，我们得到一个结果，在JS中，`Function` 与 `Object` 是由同一个 原型 创建的；现在我们将这个问题放一放，不去进一步理解，后面有说。
 ### 自定义对象/实例
 ````javascript
 	// 布尔(对象)
@@ -108,6 +108,15 @@ js中，一切变量皆为对象！
 	//当试图访问一个对象的属性时，搜寻该对象的原型，以及该对象的原型的原型......
 ````
 # 对象原型拓展
+js中，一切变量皆为对象！
+````javascript
+        Function.constructor  === Object.constructor                          // true!!!
+        Array.constructor.prototype.constructor  === Object.constructor       // true!!!
+        Number.constructor.prototype.constructor  === Object.constructor      // true!!!
+        String.constructor.prototype.constructor  === Object.constructor      // true!!!
+        Boolean.constructor.prototype.constructor  === Object.constructor     // true!!!
+````
+JS中各个类型的对象最终的原型都是同一个；
 ### 那么如何给对象添加属性？？？
 Object = {
   prototype : {"忽略内部属性"},
