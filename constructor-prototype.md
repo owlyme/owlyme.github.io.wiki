@@ -2,42 +2,47 @@
 js中，一切变量皆为对象！
 # 构造函数(constructor)
 
-在js中任何类型对象都有construtor属性，这是js语言设计者设定的;
+在js中任何类型对象都有construtor属性，这是js语言设计者设定的;该属性返回一个 指向创建了 该对象原型的 函数引用。需要注意的是，该属性的值是那个函数本身，而不是一个包含函数名称的字符串。
 ### js的原生对象
 ````javascript
 	// Boolean/布尔(对象)
-	Boolean.constructor //  function Boolean() { [native code] }
+	Boolean.constructor     //  function Boolean() { [native code] }
 	// Number/数字(对象)
-	Number.constructor //  function Number() { [native code] }
+	Number.constructor      //  function Number() { [native code] }
 	// String/字符(对象)
-	String.constructor //  function String() { [native code] }
+	String.constructor      //  function String() { [native code] }
 	// Array/数组(对象)
-	Array.constructor //  function Array() { [native code] }
+	Array.constructor       //  function Array() { [native code] }
 	// Function/函数(对象)
-	Function.constructor //  function Function() { [native code] }
+	Function.constructor    //  function Function() { [native code] }
 	// Object/对象
-	Object.constructor //  function Function() { [native code] }
+	Object.constructor      //  function Function() { [native code] }       
 ````
+   这里我们会发现Function与Object的constructor属性结果是一样的，那么他们的构造函数是否是同一个了？？？？
+````javascript   
+        Function.constructor  === Object.constructor    // true!!!
+````
+   现在，我们得到一个结果，在JS中，`Function` 与 `Object` 是由同一个 原型 创建的。
 ### 自定义对象/实例
 ````javascript
 	// 布尔(对象)
 	var bool = true;
-		bool.constructor //  function Boolean() { [native code] }
+		bool.constructor;     //  function Boolean() { [native code] }
 	// 数字(对象)
 	var num = 0; 
-		num.constructor //  function Number() { [native code] }
+		num.constructor;      //  function Number() { [native code] }
 	// 字符(对象)
 	var str = "str";
-		str.constructor //  function String() { [native code] }
+		str.constructor;      //  function String() { [native code] }
 	// 数组(对象)
 	var arr = [];
-		arr.constructor //  function Array() { [native code] }
+		arr.constructor;      //  function Array() { [native code] }
 	// 函数(对象)
 	var fn = function(){};
-		fn.constructor //  function Function() { [native code] }
+		fn.constructor;      //  function Function() { [native code] }
 	// 对象
 	var obj = {};
-		obj.constructor //  function Function() { [native code] }
+		obj.constructor;    //  function Object() { [native code] }
 ````
 同一类型的constructor 是一样的，
 # 对象原型(prototype)
@@ -89,7 +94,7 @@ js中，一切变量皆为对象！
 ### 原型链
 "Javascript 只有一种结构：对象。每个对象都有一个私有属性(称为是[[Prototype]]), 它持有一个连接到另一个称为其 `prototype` 对象的链接。"`( [摘自MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Inheritance_and_the_prototype_chain) );
 
-上面提到对象有 `constructor` 属性 `(typeof obj.constuctor == “function”);` function有原型对象`prototype`,属性名 是 prototype;
+上面提到对象有 `constructor` 属性 `(typeof obj.constuctor == “function”)`; `obj.constuctor`有原型对象`prototype`,属性名 是 prototype;
 ![prototype-chain.png](./image/prototype-chain.png)
 ````javascript
 	var obj = {};
